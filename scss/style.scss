@@ -1,0 +1,174 @@
+$primary: #5b6dff;
+$bg-dark: #0f1115;
+$text-main: #e5e5e6;
+$text-dim: #94a3b8;
+$white: #ffffff;
+$transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  background-color: $bg-dark;
+  color: $text-main;
+  font-family: josefin-sans, "Calibri", -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Roboto, sans-serif;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.navbar {
+  padding: 2rem 0;
+  display: flex;
+  justify-content: center;
+  .logo {
+    display: flex;
+    align-items: center;
+    img {
+      max-width: 250px;
+    }
+  }
+}
+
+.hero {
+  padding: 8rem 0 6rem;
+  text-align: center;
+  h1 {
+    font-size: clamp(2.5rem, 8vw, 5rem);
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+    background: linear-gradient(to bottom, $white, #888);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .subtitle {
+    font-size: 1.25rem;
+    color: $text-dim;
+    max-width: 600px;
+    margin: 0 auto 3rem;
+  }
+}
+
+.cta-group {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: rgba($white, 0.03);
+  padding: 8px;
+  border-radius: 12px;
+  border: 1px solid rgba($white, 0.1);
+  max-width: 500px;
+  margin: 0 auto;
+
+  input {
+    background: transparent;
+    border: none;
+    padding: 1rem;
+    color: $white;
+    width: 100%;
+    outline: none;
+  }
+  .btn-primary {
+    background: $primary;
+    color: $white;
+    border: none;
+    padding: 1rem;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: $transition;
+    white-space: nowrap;
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 10px rgba($primary, 0.3);
+    }
+  }
+}
+
+.features {
+  padding: 6rem 0;
+  background-color: rgba($text-main, 0.1);
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+  }
+  .card {
+    background: rgba($white, 0.02);
+    padding: 2.5rem;
+    border-radius: 20px;
+    border: 1px solid rgba($white, 0.05);
+    transition: $transition;
+    &:hover {
+      background: rgba($white, 0.04);
+      border-color: rgba($primary, 0.4);
+    }
+    .icon {
+      width: 48px;
+      height: 48px;
+      margin-bottom: 1.5rem;
+    }
+    h3 {
+      margin-bottom: 1rem;
+      font-size: 1.5rem;
+    }
+    p {
+      color: $text-dim;
+      font-size: 1rem;
+    }
+  }
+}
+
+footer {
+  padding: 4rem 0;
+  border-top: 1px solid rgba($white, 0.05);
+  .footer-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+    @media (min-width: 768px) {
+      flex-direction: row;
+      justify-content: space-between;
+    }
+    p {
+      color: $text-dim;
+      font-size: 0.9rem;
+    }
+  }
+  .socials {
+    display: flex;
+    gap: 1.5rem;
+    a {
+      color: $text-dim;
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: $transition;
+      &:hover {
+        color: $primary;
+      }
+    }
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.fade-in {
+  animation: fadeIn 1s ease-out forwards;
+}
